@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects — ImpactTech</title>
+  <link rel="stylesheet" href="myweb.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar container">
+      <div class="logo">ImpactTech</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links">
+        <li><a href="Impacttech.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="Impacttech.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding:3rem 1rem;">
+    <h1 class="section-title">Featured Projects</h1>
+    <p class="lead" style="color:#bcdff8; margin-bottom:1.2rem;">
+      Real-world work built for low-connectivity environments and constrained hardware.
+    </p>
+
+    <!-- simple filter -->
+    <div style="margin-bottom:1rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <button class="service-btn" data-filter="all">All</button>
+      <button class="service-btn" data-filter="ai">AI & Edge</button>
+      <button class="service-btn" data-filter="safety">Safety & Routing</button>
+      <button class="service-btn" data-filter="education">Education</button>
+    </div>
+
+    <div id="projectsGrid" class="project-grid">
+      <article class="project-card reveal" data-type="safety">
+        <h3>School Bus Safety & Route Optimizer</h3>
+        <p>Real-time tracking, optimized routes and parent alerts with low-data sync.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="School Bus Safety & Route Optimizer" data-desc="End-to-end system for tracking, route optimization, and alerting. Edge-first design that works offline and syncs when connected.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1" data-type="ai">
+        <h3>Offline AI Assistant (Raspberry Pi)</h3>
+        <p>Speech recognition + on-device intent handling for multilingual support.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Offline AI Assistant" data-desc="Lightweight speech stack (Vosk) + small LLM retrieval running on Pi-class hardware for offline user assistance.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-2" data-type="education">
+        <h3>Inclusive Learning Bundle</h3>
+        <p>Voice-first lessons and assessments designed for low-bandwidth classrooms.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Inclusive Learning Bundle" data-desc="Curriculum-aligned voice lessons, offline caching and analytics for teachers in remote locations.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-type="ai">
+        <h3>TinyML Object Detection</h3>
+        <p>Optimized YOLO-like detector for microcontrollers and edge cameras.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="TinyML Object Detection" data-desc="Model quantization and pruning workflows that let object detection run on constrained hardware with acceptable accuracy.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1" data-type="safety">
+        <h3>Fleet Monitoring Dashboard</h3>
+        <p>Low-bandwidth telemetry, offline buffering and alerting for small fleets.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Fleet Monitoring Dashboard" data-desc="Dashboard with geofencing, alerts and historical playback designed for unreliable networks.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-2" data-type="education">
+        <h3>Multilingual Assessment Tool</h3>
+        <p>Adaptive quizzes and audio prompts to support diverse learners.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Multilingual Assessment Tool" data-desc="Adaptive questions with offline-first sync and teacher reporting dashboards.">View details</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- CTA -->
+    <div style="margin-top:2rem; text-align:center;">
+      <a href="Impacttech.html#contact" class="btn">Start a Project</a>
+      <a href="services.html" class="btn btn-outline" style="margin-left:0.8rem;">Our Services</a>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; 2025 ImpactTech Solutions</p>
+  </footer>
+
+  <!-- Modal for project details -->
+  <div id="projectModal" aria-hidden="true" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,15,0.7); z-index:9999; padding:1rem;">
+    <div role="dialog" aria-modal="true" style="max-width:800px; width:100%; background:#081124; border-radius:10px; padding:1.4rem; border:1px solid rgba(255,255,255,0.04); color:#dbefff;">
+      <button id="modalClose" style="float:right; background:transparent; border:none; color:#9fd8ff; font-size:1.2rem;">✕</button>
+      <h3 id="modalTitle" style="margin-top:0;"></h3>
+      <p id="modalDesc" style="color:#bcdff8;"></p>
+      <div style="margin-top:1rem; display:flex; gap:0.6rem; justify-content:flex-end;">
+        <a href="Impacttech.html#contact" class="btn">Discuss this project</a>
+        <button id="modalClose2" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small page script: filtering and modal
+    (function () {
+      const grid = document.getElementById('projectsGrid');
+      const filters = document.querySelectorAll('[data-filter]');
+      filters.forEach(btn => btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        document.querySelectorAll('#projectsGrid .project-card').forEach(card => {
+          if (f === 'all' || card.getAttribute('data-type') === f) card.style.display = '';
+          else card.style.display = 'none';
+        });
+        // simple active state
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }));
+
+      // modal
+      const modal = document.getElementById('projectModal');
+      const mTitle = document.getElementById('modalTitle');
+      const mDesc = document.getElementById('modalDesc');
+      function openModal(title, desc) {
+        mTitle.textContent = title;
+        mDesc.textContent = desc;
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      function closeModal() {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.view-detail').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const title = btn.getAttribute('data-title') || 'Project';
+          const desc = btn.getAttribute('data-desc') || '';
+          openModal(title, desc);
+        });
+      });
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      document.getElementById('modalClose2').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    })();
+  </script>
+
+  <script src="myweb.js"></script>
+</body>
+</html>
+```// filepath: f:\Vipul\code\projects.html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects — ImpactTech</title>
+  <link rel="stylesheet" href="myweb.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar container">
+      <div class="logo">ImpactTech</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links">
+        <li><a href="Impacttech.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="Impacttech.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding:3rem 1rem;">
+    <h1 class="section-title">Featured Projects</h1>
+    <p class="lead" style="color:#bcdff8; margin-bottom:1.2rem;">
+      Real-world work built for low-connectivity environments and constrained hardware.
+    </p>
+
+    <!-- simple filter -->
+    <div style="margin-bottom:1rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <button class="service-btn" data-filter="all">All</button>
+      <button class="service-btn" data-filter="ai">AI & Edge</button>
+      <button class="service-btn" data-filter="safety">Safety & Routing</button>
+      <button class="service-btn" data-filter="education">Education</button>
+    </div>
+
+    <div id="projectsGrid" class="project-grid">
+      <article class="project-card reveal" data-type="safety">
+        <h3>School Bus Safety & Route Optimizer</h3>
+        <p>Real-time tracking, optimized routes and parent alerts with low-data sync.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="School Bus Safety & Route Optimizer" data-desc="End-to-end system for tracking, route optimization, and alerting. Edge-first design that works offline and syncs when connected.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1" data-type="ai">
+        <h3>Offline AI Assistant (Raspberry Pi)</h3>
+        <p>Speech recognition + on-device intent handling for multilingual support.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Offline AI Assistant" data-desc="Lightweight speech stack (Vosk) + small LLM retrieval running on Pi-class hardware for offline user assistance.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-2" data-type="education">
+        <h3>Inclusive Learning Bundle</h3>
+        <p>Voice-first lessons and assessments designed for low-bandwidth classrooms.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Inclusive Learning Bundle" data-desc="Curriculum-aligned voice lessons, offline caching and analytics for teachers in remote locations.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-type="ai">
+        <h3>TinyML Object Detection</h3>
+        <p>Optimized YOLO-like detector for microcontrollers and edge cameras.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="TinyML Object Detection" data-desc="Model quantization and pruning workflows that let object detection run on constrained hardware with acceptable accuracy.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1" data-type="safety">
+        <h3>Fleet Monitoring Dashboard</h3>
+        <p>Low-bandwidth telemetry, offline buffering and alerting for small fleets.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Fleet Monitoring Dashboard" data-desc="Dashboard with geofencing, alerts and historical playback designed for unreliable networks.">View details</button>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-2" data-type="education">
+        <h3>Multilingual Assessment Tool</h3>
+        <p>Adaptive quizzes and audio prompts to support diverse learners.</p>
+        <div style="margin-top:0.8rem;">
+          <button class="btn view-detail" data-title="Multilingual Assessment Tool" data-desc="Adaptive questions with offline-first sync and teacher reporting dashboards.">View details</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- CTA -->
+    <div style="margin-top:2rem; text-align:center;">
+      <a href="Impacttech.html#contact" class="btn">Start a Project</a>
+      <a href="services.html" class="btn btn-outline" style="margin-left:0.8rem;">Our Services</a>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; 2025 ImpactTech Solutions</p>
+  </footer>
+
+  <!-- Modal for project details -->
+  <div id="projectModal" aria-hidden="true" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,15,0.7); z-index:9999; padding:1rem;">
+    <div role="dialog" aria-modal="true" style="max-width:800px; width:100%; background:#081124; border-radius:10px; padding:1.4rem; border:1px solid rgba(255,255,255,0.04); color:#dbefff;">
+      <button id="modalClose" style="float:right; background:transparent; border:none; color:#9fd8ff; font-size:1.2rem;">✕</button>
+      <h3 id="modalTitle" style="margin-top:0;"></h3>
+      <p id="modalDesc" style="color:#bcdff8;"></p>
+      <div style="margin-top:1rem; display:flex; gap:0.6rem; justify-content:flex-end;">
+        <a href="Impacttech.html#contact" class="btn">Discuss this project</a>
+        <button id="modalClose2" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small page script: filtering and modal
+    (function () {
+      const grid = document.getElementById('projectsGrid');
+      const filters = document.querySelectorAll('[data-filter]');
+      filters.forEach(btn => btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        document.querySelectorAll('#projectsGrid .project-card').forEach(card => {
+          if (f === 'all' || card.getAttribute('data-type') === f) card.style.display = '';
+          else card.style.display = 'none';
+        });
+        // simple active state
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }));
+
+      // modal
+      const modal = document.getElementById('projectModal');
+      const mTitle = document.getElementById('modalTitle');
+      const mDesc = document.getElementById('modalDesc');
+      function openModal(title, desc) {
+        mTitle.textContent = title;
+        mDesc.textContent = desc;
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      function closeModal() {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.view-detail').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const title = btn.getAttribute('data-title') || 'Project';
+          const desc = btn.getAttribute('data-desc') || '';
+          openModal(title, desc);
+        });
+      });
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      document.getElementById('modalClose2').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    })();
+  </script>
+
+  <script src="myweb.js"></script>
+</body>
+</html>
